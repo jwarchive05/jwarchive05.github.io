@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>정지원 | 촬영감독 · 조명감독</title>
+    <meta name="description" content="촬영감독, 조명감독 정지원의 영상 작품을 모은 포트폴리오입니다." />
+
+    <!-- 공유 미리보기(Open Graph). 도메인을 바꾸면 주소도 함께 바꾼다 -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="정지원 JI WON JUNG" />
+    <meta property="og:title" content="정지원 | 촬영감독 · 조명감독" />
+    <meta property="og:description" content="촬영감독, 조명감독 정지원의 영상 작품을 모은 포트폴리오입니다." />
+    <meta property="og:url" content="https://jwarchive05.github.io/" />
+    <meta property="og:image" content="https://jwarchive05.github.io/assets/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/favicon.png" type="image/png" sizes="48x48" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body data-site-name="정지원">
+    <header class="site-header">
+      <!-- 이름과 한 줄 소개를 바꿀 때는 index / work / about / 404 네 파일을 함께 고친다 -->
+      <div class="site-brand">
+        <h1 class="site-name"><a href="index.html">정지원 <span lang="en">JI WON JUNG</span></a></h1>
+        <p class="site-intro">촬영감독 · 조명감독</p>
+      </div>
+      <nav class="site-nav" aria-label="주요 메뉴">
+        <a href="index.html" aria-current="page">Work</a>
+        <a href="about.html">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <noscript><p class="notice notice-box">작품 목록을 보려면 브라우저에서 JavaScript를 켜 주세요.</p></noscript>
+      <section id="hero" aria-label="대표작" hidden></section>
+      <div class="toolbar" id="toolbar"></div>
+      <div class="work-list">
+        <p class="notice" id="work-status" role="status"></p>
+        <button class="text-link" id="filter-reset" type="button" hidden>필터 초기화</button>
+        <!-- works.json에 작품이 하나도 없을 때만 보인다 -->
+        <div class="empty" id="work-empty" hidden>
+          <h2 class="empty-title">작품을 정리하고 있습니다.</h2>
+          <p class="empty-text">곧 이곳에서 촬영과 조명으로 참여한 작품을 보실 수 있습니다.</p>
+          <a class="text-link" href="about.html">소개와 연락처 보기</a>
+        </div>
+        <ul class="work-grid" id="work-grid" aria-label="작품 목록"></ul>
+      </div>
+    </main>
+  </body>
+</html>
