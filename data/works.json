@@ -157,7 +157,8 @@
     "credits": [
       { "role": "연출", "name": "임서준" },
       { "role": "촬영감독", "name": "정지원" },
-      { "role": "미술감독", "name": "임서준" }
+      { "role": "미술감독", "name": "임서준" },
+      { "role": "PD", "name": "정지원" }
     ],
     "stills": [
       "assets/stills/skku-film-classes-01.webp",
@@ -225,12 +226,12 @@
     "titleEn": "",
     "year": 2025,
     "category": "단편영화",
-    "role": ["촬영부"],
+    "role": ["조명부"],
     "client": "",
     "thumb": "assets/thumbs/waiting-on-a-wish.webp",
     "preview": "assets/previews/waiting-on-a-wish.mp4",
     "video": "https://www.youtube.com/watch?v=-AH16i-PAAM",
-    "description": "성균관대학교 영상학과 영상스토리텔링1 기말 작품입니다. 촬영부로 참여했습니다.",
+    "description": "성균관대학교 영상학과 영상스토리텔링1 기말 작품입니다. 조명부로 참여했습니다.",
     "credits": [
       { "role": "연출", "name": "Eunyu Kim" },
       { "role": "촬영감독", "name": "Hyunwoo Cho" },

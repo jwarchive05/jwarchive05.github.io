@@ -6,7 +6,7 @@ import { createSpectrum } from './spectrum.js';
 
 // 필터 버튼이 나오는 순서. 여기에 없는 항목은 뒤에 이어 붙는다.
 const CATEGORY_ORDER = ['단편영화', '뮤직비디오', '광고', '유튜브 콘텐츠', '기타'];
-const ROLE_ORDER = ['촬영감독', '조명감독', '촬영부', '연출', '조연출', '제작', 'PD'];
+const ROLE_ORDER = ['촬영감독', '조명감독', '촬영부', '조명부', '연출', '조연출', '제작', 'PD'];
 
 const hero = document.querySelector('#hero');
 const toolbar = document.querySelector('#toolbar');
