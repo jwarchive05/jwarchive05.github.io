@@ -51,7 +51,8 @@ export function sortWorks(works) {
 
 /** works.json을 읽어 검사와 정렬을 마친 작품 목록을 돌려준다. */
 export async function loadWorks() {
-  const response = await fetch('data/works.json');
+  // no-cache: 브라우저에 남은 예전 목록 대신, 열 때마다 최신인지 서버에 확인한다
+  const response = await fetch('data/works.json', { cache: 'no-cache' });
   if (!response.ok) throw new Error(`works.json 응답 오류: ${response.status}`);
   const works = await response.json();
   if (!Array.isArray(works)) throw new Error('works.json은 배열([ ])이어야 합니다.');
