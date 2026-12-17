@@ -2,8 +2,9 @@
 import { loadWorks } from './data.js';
 import { createElement, createThumb, getWorkUrl } from './ui.js';
 
-// 필터 버튼이 나오는 순서. 여기에 없는 카테고리는 뒤에 이어 붙는다.
+// 필터 버튼이 나오는 순서. 여기에 없는 항목은 뒤에 이어 붙는다.
 const CATEGORY_ORDER = ['단편영화', '뮤직비디오', '광고', '유튜브 콘텐츠', '기타'];
+const ROLE_ORDER = ['촬영감독', '조명감독', '촬영부', '연출', '조연출', '제작', 'PD'];
 
 const hero = document.querySelector('#hero');
 const toolbar = document.querySelector('#toolbar');
@@ -138,16 +139,16 @@ function createButtonGroup(key, label, options) {
   return group;
 }
 
+/** 중복을 없애고 정해둔 순서대로 정렬한다. */
+function sortByOrder(names, order) {
+  const rank = (name) => (order.includes(name) ? order.indexOf(name) : order.length);
+  return [...new Set(names)].sort((a, b) => rank(a) - rank(b));
+}
+
 /** 실제 작품에 있는 카테고리와 역할로 필터를 만든다. */
 function buildToolbar() {
-  const categories = [...new Set(works.map((work) => work.category))].sort((a, b) => {
-    const rank = (name) => {
-      const index = CATEGORY_ORDER.indexOf(name);
-      return index === -1 ? CATEGORY_ORDER.length : index;
-    };
-    return rank(a) - rank(b);
-  });
-  const roles = [...new Set(works.flatMap((work) => work.role))];
+  const categories = sortByOrder(works.map((work) => work.category), CATEGORY_ORDER);
+  const roles = sortByOrder(works.flatMap((work) => work.role), ROLE_ORDER);
   const toOptions = (names, all) => [['', all], ...names.map((name) => [name, name])];
 
   toolbar.append(
