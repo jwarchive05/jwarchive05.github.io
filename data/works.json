@@ -15,7 +15,13 @@
     "stills": [
       "assets/stills/red-shoes-01.webp",
       "assets/stills/red-shoes-02.webp",
-      "assets/stills/red-shoes-03.webp"
+      "assets/stills/red-shoes-03.webp",
+      "assets/stills/red-shoes-04.webp",
+      "assets/stills/red-shoes-05.webp",
+      "assets/stills/red-shoes-06.webp",
+      "assets/stills/red-shoes-07.webp",
+      "assets/stills/red-shoes-08.webp",
+      "assets/stills/red-shoes-09.webp"
     ],
     "featured": true
   },
@@ -35,7 +41,10 @@
     "stills": [
       "assets/stills/youth-comic-skku-01.webp",
       "assets/stills/youth-comic-skku-02.webp",
-      "assets/stills/youth-comic-skku-03.webp"
+      "assets/stills/youth-comic-skku-03.webp",
+      "assets/stills/youth-comic-skku-04.webp",
+      "assets/stills/youth-comic-skku-05.webp",
+      "assets/stills/youth-comic-skku-06.webp"
     ],
     "featured": false
   },
@@ -52,7 +61,11 @@
     "video": "https://www.youtube.com/watch?v=-WkNWmrCRcs",
     "description": "성균관대학교 영상학과의 2026년 신입생 환영 영상입니다. 연출로 참여했습니다.",
     "credits": [],
-    "stills": [],
+    "stills": [
+      "assets/stills/skku-welcome-2026-01.webp",
+      "assets/stills/skku-welcome-2026-02.webp",
+      "assets/stills/skku-welcome-2026-03.webp"
+    ],
     "featured": false
   },
   {
@@ -71,7 +84,10 @@
     "stills": [
       "assets/stills/changgwi-01.webp",
       "assets/stills/changgwi-02.webp",
-      "assets/stills/changgwi-03.webp"
+      "assets/stills/changgwi-03.webp",
+      "assets/stills/changgwi-04.webp",
+      "assets/stills/changgwi-05.webp",
+      "assets/stills/changgwi-06.webp"
     ],
     "featured": false
   },
@@ -91,7 +107,10 @@
     "stills": [
       "assets/stills/ten-strikes-01.webp",
       "assets/stills/ten-strikes-02.webp",
-      "assets/stills/ten-strikes-03.webp"
+      "assets/stills/ten-strikes-03.webp",
+      "assets/stills/ten-strikes-04.webp",
+      "assets/stills/ten-strikes-05.webp",
+      "assets/stills/ten-strikes-06.webp"
     ],
     "featured": false
   },
@@ -110,7 +129,8 @@
     "credits": [],
     "stills": [
       "assets/stills/skku-film-classes-01.webp",
-      "assets/stills/skku-film-classes-02.webp"
+      "assets/stills/skku-film-classes-02.webp",
+      "assets/stills/skku-film-classes-03.webp"
     ],
     "featured": false
   },
@@ -130,7 +150,10 @@
     "stills": [
       "assets/stills/shadow-in-wonderland-01.webp",
       "assets/stills/shadow-in-wonderland-02.webp",
-      "assets/stills/shadow-in-wonderland-03.webp"
+      "assets/stills/shadow-in-wonderland-03.webp",
+      "assets/stills/shadow-in-wonderland-04.webp",
+      "assets/stills/shadow-in-wonderland-05.webp",
+      "assets/stills/shadow-in-wonderland-06.webp"
     ],
     "featured": false
   },
@@ -150,7 +173,10 @@
     "stills": [
       "assets/stills/pamyo-homage-01.webp",
       "assets/stills/pamyo-homage-02.webp",
-      "assets/stills/pamyo-homage-03.webp"
+      "assets/stills/pamyo-homage-03.webp",
+      "assets/stills/pamyo-homage-04.webp",
+      "assets/stills/pamyo-homage-05.webp",
+      "assets/stills/pamyo-homage-06.webp"
     ],
     "featured": false
   },
@@ -169,7 +195,11 @@
     "credits": [],
     "stills": [
       "assets/stills/waiting-on-a-wish-01.webp",
-      "assets/stills/waiting-on-a-wish-02.webp"
+      "assets/stills/waiting-on-a-wish-02.webp",
+      "assets/stills/waiting-on-a-wish-03.webp",
+      "assets/stills/waiting-on-a-wish-04.webp",
+      "assets/stills/waiting-on-a-wish-05.webp",
+      "assets/stills/waiting-on-a-wish-06.webp"
     ],
     "featured": false
   },
@@ -188,7 +218,11 @@
     "credits": [],
     "stills": [
       "assets/stills/untitled-01.webp",
-      "assets/stills/untitled-02.webp"
+      "assets/stills/untitled-02.webp",
+      "assets/stills/untitled-03.webp",
+      "assets/stills/untitled-04.webp",
+      "assets/stills/untitled-05.webp",
+      "assets/stills/untitled-06.webp"
     ],
     "featured": false
   },
@@ -208,7 +242,10 @@
     "stills": [
       "assets/stills/gwajegok-cover-01.webp",
       "assets/stills/gwajegok-cover-02.webp",
-      "assets/stills/gwajegok-cover-03.webp"
+      "assets/stills/gwajegok-cover-03.webp",
+      "assets/stills/gwajegok-cover-04.webp",
+      "assets/stills/gwajegok-cover-05.webp",
+      "assets/stills/gwajegok-cover-06.webp"
     ],
     "featured": false
   }
