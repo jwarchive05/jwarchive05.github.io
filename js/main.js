@@ -1,6 +1,8 @@
-// 메인 페이지: 대표작, 필터, 그리드/목록 보기, 호버 미리보기
-import { loadWorks } from './data.js';
+// 메인 페이지: 릴(또는 대표작), 필터, 그리드/목록/색 보기, 호버 미리보기
+import { loadExtras, loadWorks } from './data.js';
 import { createElement, createThumb, getWorkUrl } from './ui.js';
+import { createReel } from './reel.js';
+import { createSpectrum } from './spectrum.js';
 
 // 필터 버튼이 나오는 순서. 여기에 없는 항목은 뒤에 이어 붙는다.
 const CATEGORY_ORDER = ['단편영화', '뮤직비디오', '광고', '유튜브 콘텐츠', '기타'];
@@ -21,6 +23,8 @@ const state = { category: '', role: '', view: 'grid' };
 
 let works = [];
 let heroWork = null;
+let reel = null; // 릴이 있으면 대표작 자리에 들어간다
+let spectrum = null; // 색으로 보기
 const cardItems = new Map(); // 작품 id → 그리드의 li
 
 /* ---------- 카드 ---------- */
@@ -87,7 +91,8 @@ function createCard(work, { className = '', lazy = true } = {}) {
 /** 대표작과 전체 카드를 한 번만 만들어 둔다. 이후에는 보이고 숨기기만 한다. */
 function buildCards() {
   heroWork = works.find((work) => work.featured === true) ?? null;
-  if (heroWork) hero.append(createCard(heroWork, { className: 'card-hero', lazy: false }));
+  if (reel) hero.append(reel);
+  else if (heroWork) hero.append(createCard(heroWork, { className: 'card-hero', lazy: false }));
 
   works.forEach((work, index) => {
     const item = createElement('li', 'work-item');
@@ -157,6 +162,7 @@ function buildToolbar() {
     createButtonGroup('view', '보기 방식', [
       ['grid', '그리드'],
       ['list', '목록'],
+      ['color', '색'],
     ])
   );
   return { categories, roles };
@@ -167,7 +173,7 @@ function readStateFromUrl({ categories, roles }) {
   const params = new URLSearchParams(location.search);
   if (categories.includes(params.get('category'))) state.category = params.get('category');
   if (roles.includes(params.get('role'))) state.role = params.get('role');
-  if (params.get('view') === 'list') state.view = 'list';
+  if (['list', 'color'].includes(params.get('view'))) state.view = params.get('view');
 }
 
 /** 현재 상태를 주소창에 남긴다. */
@@ -175,7 +181,7 @@ function writeStateToUrl() {
   const params = new URLSearchParams();
   if (state.category) params.set('category', state.category);
   if (state.role) params.set('role', state.role);
-  if (state.view === 'list') params.set('view', 'list');
+  if (state.view !== 'grid') params.set('view', state.view);
   const query = params.toString();
   history.replaceState(null, '', query ? `?${query}` : location.pathname);
 }
@@ -183,17 +189,22 @@ function writeStateToUrl() {
 /** 현재 상태에 맞춰 화면을 바꾼다. */
 function render() {
   const isFiltered = Boolean(state.category || state.role);
-  // 대표작은 전체 그리드에서만 크게 보여주고, 그 외에는 다른 작품과 같은 크기로 섞는다.
-  const showHero = Boolean(heroWork) && !isFiltered && state.view === 'grid';
+  // 릴이나 대표작은 전체 그리드에서만 크게 보여주고, 그 외에는 다른 작품과 같은 크기로 섞는다.
+  const showHero = Boolean(reel || heroWork) && !isFiltered && state.view === 'grid';
   let count = 0;
 
+  const isMatch = (work) =>
+    (!state.category || work.category === state.category) &&
+    (!state.role || work.role.includes(state.role));
   works.forEach((work) => {
-    const matches =
-      (!state.category || work.category === state.category) &&
-      (!state.role || work.role.includes(state.role));
+    const matches = isMatch(work);
     if (matches) count += 1;
-    cardItems.get(work.id).hidden = !matches || (showHero && work === heroWork);
+    // 릴이 첫 자리를 쓰면 대표작은 다른 작품과 함께 그리드에 둔다
+    cardItems.get(work.id).hidden = !matches || (showHero && !reel && work === heroWork);
   });
+  spectrum.show(isMatch);
+  spectrum.element.hidden = state.view !== 'color' || count === 0;
+  grid.hidden = state.view === 'color';
 
   hero.hidden = !showHero;
   grid.classList.toggle('is-list', state.view === 'list');
@@ -237,6 +248,10 @@ async function init() {
     statusText.textContent = '작품 목록을 불러오지 못했습니다. 페이지를 새로고침해 주세요.';
     return;
   }
+  const extras = await loadExtras();
+  reel = createReel(extras.reel, works);
+  spectrum = createSpectrum(extras.spectrum, works);
+  grid.after(spectrum.element);
   buildCards();
   if (works.length > 0) readStateFromUrl(buildToolbar());
   resetButton.addEventListener('click', () => changeState({ category: '', role: '' }));

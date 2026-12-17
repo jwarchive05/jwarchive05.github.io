@@ -314,6 +314,108 @@ img {
   }
 }
 
+/* ---------- 릴 ---------- */
+.reel-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.39 / 1;
+  object-fit: cover;
+  background: #000;
+}
+
+.reel-bottom {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding-right: var(--page-margin);
+}
+
+/* 작품마다 제목 길이가 달라도 아래 화면이 밀리지 않게 같은 자리에 겹쳐 둔다 */
+.reel-titles {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.reel-info {
+  grid-area: 1 / 1;
+  align-content: start;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+.reel-info.is-current {
+  visibility: visible;
+  opacity: 1;
+}
+
+.reel-info:hover .card-title {
+  color: var(--color-accent);
+}
+
+/* 가장 긴 제목도 데스크톱에서 한 줄에 들어오는 크기 */
+.card-hero.reel .card-title {
+  font-size: clamp(1.5rem, 0.85rem + 2.7vw, 3.75rem);
+}
+
+.reel-button {
+  flex-shrink: 0;
+}
+
+/* ---------- 색으로 보기 ---------- */
+.spectrum-caption {
+  min-height: 1.6em;
+  margin-bottom: var(--space-3);
+  color: var(--color-muted);
+}
+
+.spectrum-grid {
+  --row: clamp(5.5rem, 13vw, 13rem);
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* 비율이 다른 스틸도 같은 줄에서는 높이가 같도록, 비율만큼 폭을 나눠 갖는다 */
+.spectrum-item {
+  flex: var(--ratio) 1 calc(var(--ratio) * var(--row));
+  max-width: calc(var(--ratio) * var(--row) * 2.4);
+  aspect-ratio: var(--ratio);
+  background: var(--color-still);
+}
+
+.spectrum-item a,
+.spectrum-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.spectrum-item img {
+  object-fit: cover;
+  transition: opacity var(--duration-light) ease;
+}
+
+.spectrum-item a:focus-visible {
+  position: relative;
+  outline-offset: -3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body:has(.spectrum-item:hover) {
+    --color-bg: var(--color-bg-dark);
+  }
+
+  .spectrum-grid:has(a:hover) a:not(:hover) img {
+    opacity: 0.35;
+  }
+
+  .spectrum-grid:has(a:hover) .spectrum-item {
+    background: none;
+  }
+}
+
 /* ---------- 필터와 보기 방식 ---------- */
 .toolbar {
   display: flex;
@@ -538,6 +640,51 @@ img {
 
 .contact-link:hover {
   color: var(--color-text);
+}
+
+/* ---------- 소개: 연도별 참여 작품 ---------- */
+.history {
+  grid-column: 1 / -1;
+  padding-top: var(--space-5);
+}
+
+.history-year {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+}
+
+.history-label {
+  margin: 0;
+  padding: var(--space-2) 0;
+  font-size: var(--text-base);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.history-link {
+  display: grid;
+  gap: 0 var(--space-4);
+  padding: var(--space-2) 0;
+}
+
+.history-role {
+  color: var(--color-muted);
+}
+
+.history-link:hover .history-title {
+  color: var(--color-accent);
+}
+
+@media (min-width: 768px) {
+  .history-year {
+    grid-template-columns: 8rem minmax(0, 1fr);
+  }
+
+  .history-link {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
 }
 
 /* ---------- 상세: 스틸컷 ---------- */

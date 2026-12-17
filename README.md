@@ -47,7 +47,7 @@ python3 -m http.server 8000
 | `preview` | | 마우스를 올리면 재생됩니다. 없으면 썸네일이 살짝 커집니다 |
 | `video` | | Vimeo 또는 YouTube 주소. 없으면 영상 영역이 숨겨집니다 |
 | `titleEn`, `client`, `description`, `credits`, `stills` | | 비워 두면 해당 부분이 숨겨집니다 |
-| `featured` | | `true`인 작품이 맨 앞에 오고, 그중 첫 작품이 메인에 크게 나옵니다 |
+| `featured` | | `true`인 작품이 맨 앞에 오고, 릴이 없을 때는 그중 첫 작품이 메인에 크게 나옵니다 |
 
 필터 버튼은 작품에 적힌 `category`와 `role`로 자동으로 만들어집니다. 같은 항목은 글자를 똑같이 적어야 합니다.
 
@@ -56,12 +56,20 @@ python3 -m http.server 8000
 - 목록 전체가 안 보이면 `works.json`의 쉼표나 따옴표를 확인합니다. 마지막 작품의 `}` 뒤에는 쉼표가 없어야 합니다.
 - 한 작품만 안 보이면 브라우저 콘솔(Chrome: `Cmd + Option + J`)에 빠진 항목이 적혀 있습니다.
 
+## 릴과 색으로 보기
+
+`data/extras.json`에 첫 화면 릴과 색 순서가 들어 있습니다.
+
+- `reel.segments`: 릴에서 각 작품이 시작하는 시각(초)과 작품 `id`입니다. 릴 영상(`assets/reel.mp4`)을 바꾸면 이 시각도 함께 고칩니다.
+- `spectrum`: 스틸컷을 색 순서로 나열한 목록입니다. 새 작품의 스틸컷은 여기에 없어도 맨 뒤에 자동으로 붙습니다. 색에 맞는 자리에 넣으려면 원하는 위치에 한 줄을 추가합니다.
+
 ## 이미지와 영상 규칙
 
 | 종류 | 폴더 | 형식 | 크기 |
 |---|---|---|---|
 | 썸네일 | `assets/thumbs/` | WebP, 16:9, 가로 1280px (대표작은 1920px) | 200KB 이하 |
 | 스틸컷 | `assets/stills/` | WebP, 가로 1920px | 300KB 이하 |
+| 작은 스틸컷 | `assets/stills-small/` | WebP, 가로 640px (색으로 보기에 사용) | 50KB 이하 |
 | 미리보기 | `assets/previews/` | MP4(H.264), 3~5초, 무음, 720p | 2MB 이하 |
 
 - 대표작 썸네일은 데스크톱에서 위아래가 잘리므로 중요한 부분이 가운데 있는 장면을 고릅니다.
@@ -75,7 +83,7 @@ cwebp -q 78 -resize 1280 0 원본.jpg -o assets/thumbs/red-shoes.webp
 
 ## 그 밖에 고칠 곳
 
-- 소개 글, 이력, 이메일: `about.html`
+- 소개 글, 학력, 이메일: `about.html` (참여 작품 목록은 `works.json`에서 자동으로 만들어집니다)
 - 이름과 한 줄 소개: `index.html`, `work.html`, `about.html`, `404.html`
 - 색, 글자 크기, 여백: `css/style.css` 맨 위의 변수
 - 공유 미리보기 이미지: `assets/og-image.jpg` (1200×630)

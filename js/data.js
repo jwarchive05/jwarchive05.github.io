@@ -1,4 +1,4 @@
-// works.json을 불러오고 검사하는 공통 함수 모음
+// works.json과 extras.json을 불러오고 검사하는 공통 함수 모음
 
 export const PLACEHOLDER = 'assets/placeholder.webp';
 
@@ -47,6 +47,18 @@ export function sortWorks(works) {
       Number(b.featured === true) - Number(a.featured === true) ||
       Number(b.year) - Number(a.year)
   );
+}
+
+/** 릴과 색 순서 자료를 읽는다. 실패하면 빈 자료를 돌려주고, 릴 대신 대표작을 보여준다. */
+export async function loadExtras() {
+  try {
+    const response = await fetch('data/extras.json', { cache: 'no-cache' });
+    if (!response.ok) throw new Error(`extras.json 응답 오류: ${response.status}`);
+    return await response.json();
+  } catch (error) {
+    console.error(error);
+    return {};
+  }
 }
 
 /** works.json을 읽어 검사와 정렬을 마친 작품 목록을 돌려준다. */
