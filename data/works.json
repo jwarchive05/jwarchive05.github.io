@@ -1,1 +1,90 @@
-[]
+[
+  {
+    "id": "sample-short-film",
+    "title": "샘플 단편영화",
+    "titleEn": "Sample Short Film",
+    "year": 2025,
+    "category": "단편영화",
+    "role": ["촬영감독", "조명감독"],
+    "client": "",
+    "thumb": "assets/thumbs/sample-short-film.webp",
+    "preview": "assets/previews/sample-short-film.mp4",
+    "video": "https://vimeo.com/1084537",
+    "description": "사이트 구성을 보여주기 위한 샘플이며, 실제 작품이 아닙니다. 영상은 Blender Foundation의 공개 단편 Big Buck Bunny입니다.",
+    "credits": [
+      { "role": "감독", "name": "샘플 이름" },
+      { "role": "촬영감독", "name": "샘플 이름" },
+      { "role": "조명감독", "name": "샘플 이름" }
+    ],
+    "stills": ["assets/stills/sample-short-film-01.webp", "assets/stills/sample-short-film-02.webp", "assets/stills/sample-short-film-03.webp"],
+    "featured": false
+  },
+  {
+    "id": "sample-music-video",
+    "title": "샘플 뮤직비디오",
+    "titleEn": "Sample Music Video",
+    "year": 2023,
+    "category": "뮤직비디오",
+    "role": ["조명감독"],
+    "client": "샘플 레이블",
+    "thumb": "assets/thumbs/sample-music-video.webp",
+    "preview": "assets/previews/sample-music-video.mp4",
+    "video": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+    "description": "사이트 구성을 보여주기 위한 샘플이며, 실제 작품이 아닙니다. 영상은 Blender Foundation의 공개 단편 Big Buck Bunny입니다.",
+    "credits": [
+      { "role": "감독", "name": "샘플 이름" },
+      { "role": "촬영감독", "name": "샘플 이름" },
+      { "role": "조명감독", "name": "샘플 이름" }
+    ],
+    "stills": ["assets/stills/sample-music-video-01.webp", "assets/stills/sample-music-video-02.webp", "assets/stills/sample-music-video-03.webp"],
+    "featured": true
+  },
+  {
+    "id": "sample-commercial",
+    "title": "샘플 광고",
+    "titleEn": "Sample Commercial",
+    "year": 2026,
+    "category": "광고",
+    "role": ["촬영감독"],
+    "client": "",
+    "thumb": "assets/thumbs/sample-commercial.webp",
+    "preview": "",
+    "video": "",
+    "description": "사이트 구성을 보여주기 위한 샘플이며, 실제 작품이 아닙니다.",
+    "credits": [],
+    "stills": [],
+    "featured": false
+  },
+  {
+    "id": "sample-youtube",
+    "title": "샘플 유튜브 콘텐츠",
+    "titleEn": "Sample YouTube Content",
+    "year": 2024,
+    "category": "유튜브 콘텐츠",
+    "role": ["촬영감독"],
+    "client": "",
+    "thumb": "",
+    "preview": "",
+    "video": "",
+    "description": "사이트 구성을 보여주기 위한 샘플이며, 실제 작품이 아닙니다.",
+    "credits": [],
+    "stills": [],
+    "featured": false
+  },
+  {
+    "id": "sample-etc",
+    "title": "샘플 기타 작업",
+    "titleEn": "Sample Other Work",
+    "year": 2022,
+    "category": "기타",
+    "role": ["촬영감독", "조명감독"],
+    "client": "",
+    "thumb": "assets/thumbs/sample-etc.webp",
+    "preview": "",
+    "video": "",
+    "description": "사이트 구성을 보여주기 위한 샘플이며, 실제 작품이 아닙니다.",
+    "credits": [],
+    "stills": [],
+    "featured": false
+  }
+]
